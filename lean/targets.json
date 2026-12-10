@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192557-B2A2-BareiRemark35MinimalIdempotentSubspace",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that on $E=\\mathbb{C}^5$ there exist a complex bilinear multiplication $\\mu$, a basis $(b_1,\\ldots,b_5)$, and a complex linear subspace $V\\le E$ such that $\\mu(b_i,b_j)=0$ for every $i\\ne j$, $\\dim_{\\mathbb{C}} V=3$, and $V^2=V$. For every complex linear subspace $U\\le V$, if $U\\ne\\{0\\}$ and $U^2=U$, then $U=V$.",
+          "title": "A three-dimensional minimal idempotent subspace in a complex evolution algebra (Barei, Remark 3.5)",
+          "value": "The witness answers Remark 3.5 by showing that an idempotent subspace of dimension greater than two can have no nonzero proper idempotent subspaces."
+        },
+        "zh": {
+          "statement": "证明在 $E=\\mathbb{C}^5$ 上存在一个复双线性乘法 $\\mu$、一组基 $(b_1,\\ldots,b_5)$ 和一个复线性子空间 $V\\le E$，使得对所有 $i\\ne j$ 都有 $\\mu(b_i,b_j)=0$，并且 $\\dim_{\\mathbb{C}} V=3$、$V^2=V$。对任意复线性子空间 $U\\le V$，若 $U\\ne\\{0\\}$ 且 $U^2=U$，则 $U=V$。",
+          "title": "复演化代数中的三维极小幂等子空间（Barei，注 3.5）",
+          "value": "该见证表明，维数大于二的幂等子空间可以没有非零真幂等子空间，从而回答了注 3.5 的存在性问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andres Barei"
+        ],
+        "locator": "Remark 3.5, PDF p. 4. “Given a finite-dimensional evolution algebra $E$, we are yet to find idempotent subspaces of dimension greater than two which do not properly contain a nontrivial idempotent subspace.”",
+        "path": "README.md",
+        "prior_credit": "Andres Barei posed the question with Muse Spark via meta.ai in a paper reviewed by Nicolás Jaramillo Torres. The pinned TrureTuring theorem D5.S3.QuadraticForms.EvolutionAlgebras.BareiRemarkThreeFive.result provides a complete affirmative answer and is recorded as Theorem 1.3 in the accompanying blueprint. The pinned dossier's Route gives the written proof of the same witness.",
+        "revision": "2ee2056d21de1bb9ac41e3fd021d730936628734",
+        "sha256": "dc5ed96a8f03c196fb6a3beb3bbbfc8a83566c8856abfd3bdbe729394f77722b"
+      },
+      "state": "preparing",
+      "target_digest": "da1da2f788600d1ad7b606838852bfac770b798c470c63e361e8cb5ca63cf73f"
+    }
+  }
 }
