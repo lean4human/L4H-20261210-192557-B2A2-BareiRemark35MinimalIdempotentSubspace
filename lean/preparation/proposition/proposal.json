@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that on $E=\\mathbb{C}^5$ there exist a complex bilinear multiplication $\\mu$, a basis $(b_1,\\ldots,b_5)$, and a complex linear subspace $V\\le E$",
+      "id": "ambient-and-bilinearity",
+      "lean_fragment": "∃ μ : E →ₗ[ℂ] E →ₗ[ℂ] E, ∃ b : Module.Basis (Fin 5) ℂ E,\n    ∃ V : Submodule ℂ E,\n      Module.finrank ℂ E = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\mu(b_i,b_j)=0$ for every $i\\ne j$",
+      "id": "natural-basis",
+      "lean_fragment": "(∀ i j : Fin 5, i ≠ j → μ (b i) (b j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each complex linear subspace $W\\le E$, let $W^2=\\operatorname{span}_{\\mathbb{C}}\\{\\mu(x,y)\\mid x,y\\in W\\}$.",
+      "id": "square-definition",
+      "lean_fragment": "def Square (μ : E →ₗ[ℂ] E →ₗ[ℂ] E) (U : Submodule ℂ E) : Submodule ℂ E :=\n  Submodule.span ℂ {z | ∃ x ∈ U, ∃ y ∈ U, μ x y = z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subspace is idempotent if and only if $W^2=W$.",
+      "id": "idempotence-definition",
+      "lean_fragment": "Square μ V = V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\dim_{\\mathbb{C}} V=3$, and $V^2=V$.",
+      "id": "dimension-and-idempotence",
+      "lean_fragment": "Module.finrank ℂ V = 3 ∧ Square μ V = V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every complex linear subspace $U\\le V$, if $U\\ne\\{0\\}$ and $U^2=U$, then $U=V$.",
+      "id": "minimality",
+      "lean_fragment": "∀ U : Submodule ℂ E,\n        U ≤ V → U ≠ ⊥ → Square μ U = U → U = V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplication may be nonassociative and need not have a unit.",
+      "id": "algebra-structure",
+      "lean_fragment": "∃ μ : E →ₗ[ℂ] E →ₗ[ℂ] E",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ee2056d21de1bb9ac41e3fd021d730936628734",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a five-dimensional complex evolution algebra containing a three-dimensional idempotent subspace with no nonzero proper idempotent subspaces. The fixed Lean theorem proves the witness and supplies an affirmative answer to the original existence question.",
+      "credit": "Andres Barei posed Remark 3.5 with Muse Spark via meta.ai in the paper reviewed by Nicolás Jaramillo Torres, published by Meta on 2 October 2026. The affirmative witness and its formal proof are recorded in the pinned Trureturing dossier and Blueprint Theorem 1.3.",
+      "motivation": "Barei asks whether finite-dimensional evolution algebras contain idempotent subspaces of dimension greater than two that are minimal among nonzero idempotent subspaces. Such witnesses clarify the possible dimensions of minimal idempotent subspaces.",
+      "statement": "Prove that on $E=\\mathbb{C}^5$ there exist a complex bilinear multiplication $\\mu$, a basis $(b_1,\\ldots,b_5)$, and a complex linear subspace $V\\le E$ such that $\\mu(b_i,b_j)=0$ for every $i\\ne j$, $\\dim_{\\mathbb{C}} V=3$, and $V^2=V$. For every complex linear subspace $U\\le V$, if $U\\ne\\{0\\}$ and $U^2=U$, then $U=V$.",
+      "title": "A three-dimensional minimal idempotent subspace in a complex evolution algebra (Barei, Remark 3.5)"
+    },
+    "zh": {
+      "contribution": "冻结目标给出五维复演化代数中三维幂等子空间的存在性及其对所有非零幂等子空间的极小性。固定 Lean 声明证明该见证，肯定回答原存在性问题。",
+      "credit": "Andres Barei 与 Muse Spark via meta.ai 协作提出注 3.5，论文由 Nicolás Jaramillo Torres 审阅，Meta 于 2026 年 10 月 2 日发布。肯定性见证及其形式化证明登记于固定 Trureturing 档案与 Blueprint 定理 1.3。",
+      "motivation": "Barei 在注 3.5 中询问有限维演化代数能否含有维数大于二且按包含关系极小的非零幂等子空间。这项存在性问题关系到极小幂等子空间可能具有的维数。",
+      "statement": "证明在 $E=\\mathbb{C}^5$ 上存在一个复双线性乘法 $\\mu$、一组基 $(b_1,\\ldots,b_5)$ 和一个复线性子空间 $V\\le E$，使得对所有 $i\\ne j$ 都有 $\\mu(b_i,b_j)=0$，并且 $\\dim_{\\mathbb{C}} V=3$、$V^2=V$。对任意复线性子空间 $U\\le V$，若 $U\\ne\\{0\\}$ 且 $U^2=U$，则 $U=V$。",
+      "title": "复演化代数中的三维极小幂等子空间（Barei，注 3.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192557-B2A2-BareiRemark35MinimalIdempotentSubspace",
+  "review_scope": {
+    "boundary_cases": "The witness dimension is three, so V is nonzero. The minimality implication excludes the zero subspace, includes V itself and covers every nonzero proper complex subspace of V.",
+    "correspondence": {
+      "conclusion": "The fixed proposition asserts existence of a five-dimensional ambient algebra and a three-dimensional idempotent V such that every nonzero idempotent U contained in V equals V.",
+      "correspondence": "The frozen README and Lean agree in their existential tuple, natural basis, dimensions, square definition and universal minimality. Three exceeds two, so the witness answers the original search affirmatively.",
+      "definitions": "Section 1 defines natural bases by zero mixed basis products. Section 2 fixes an algebraically closed field and defines the subspace square as the span of all pair products. Section 3 defines idempotence by equality to that square.",
+      "hypotheses": "The witness uses the algebraically closed complex field, bilinear multiplication, an actual five-element natural basis and a complex linear subspace. Minimality includes all complex submodules contained in V that are nonzero and idempotent.",
+      "reviewer": "site-review-jiEDo8oqgJdSvrR91A7ccsrvatCNq88Q92I2uor6ryw",
+      "scope": "The title and statement explicitly specify the complex five-dimensional ambient space and three-dimensional witness. The affirmative theorem answers the unrestricted existence search. Negating the fixed witness alone would address only the specified field and dimensions. Dossier B7 lists separate follow-up questions.",
+      "source_statement": "Barei Remark 3.5, PDF page 4, asks for a finite-dimensional evolution algebra containing an idempotent subspace of dimension greater than two that has no nonzero proper idempotent subspace."
+    },
+    "dependencies": "Mathlib supplies complex numbers, bases, bilinear maps via curried linear maps, spans, submodules and dimensions. The upstream E and Square bodies match, and result has the same proposition body. Blueprint Theorem 1.3 records a machine check.",
+    "domains": "All spaces and maps are over the complex field. E has five coordinates indexed by Fin 5. V and U are complex submodules and finrank is complex vector-space dimension.",
+    "nonvacuity": "The pinned theorem supplies an actual natural basis, bilinear multiplication and three-dimensional idempotent V. V satisfies all the premises of the minimality implication.",
+    "preparer": "site-publication-2ee2056d21de1bb9ac41e3fd021d730936628734",
+    "reviewer": "site-review-jiEDo8oqgJdSvrR91A7ccsrvatCNq88Q92I2uor6ryw",
+    "source_sha256": "dc5ed96a8f03c196fb6a3beb3bbbfc8a83566c8856abfd3bdbe729394f77722b",
+    "target_digest": "da1da2f788600d1ad7b606838852bfac770b798c470c63e361e8cb5ca63cf73f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andres Barei"
+    ],
+    "locator": "Remark 3.5, PDF p. 4. “Given a finite-dimensional evolution algebra $E$, we are yet to find idempotent subspaces of dimension greater than two which do not properly contain a nontrivial idempotent subspace.”",
+    "path": "README.md",
+    "prior_credit": "Andres Barei posed the question with Muse Spark via meta.ai in a paper reviewed by Nicolás Jaramillo Torres. The pinned TrureTuring theorem D5.S3.QuadraticForms.EvolutionAlgebras.BareiRemarkThreeFive.result provides a complete affirmative answer and is recorded as Theorem 1.3 in the accompanying blueprint. The pinned dossier's Route gives the written proof of the same witness.",
+    "revision": "2ee2056d21de1bb9ac41e3fd021d730936628734",
+    "sha256": "dc5ed96a8f03c196fb6a3beb3bbbfc8a83566c8856abfd3bdbe729394f77722b"
+  },
+  "source_digest": "dc5ed96a8f03c196fb6a3beb3bbbfc8a83566c8856abfd3bdbe729394f77722b",
+  "sources": {
+    "README.md": {
+      "sha256": "dc5ed96a8f03c196fb6a3beb3bbbfc8a83566c8856abfd3bdbe729394f77722b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.Algebra.Module.Pi\nimport Mathlib.LinearAlgebra.Span.Basic\nimport Mathlib.LinearAlgebra.StdBasis\nimport Mathlib.LinearAlgebra.Dimension.Finrank\nimport Mathlib.LinearAlgebra.Dimension.Constructions\n\nabbrev E := Fin 5 → ℂ\n\n/-- The complex linear span of all products of two vectors in `U`. -/\ndef Square (μ : E →ₗ[ℂ] E →ₗ[ℂ] E) (U : Submodule ℂ E) : Submodule ℂ E :=\n  Submodule.span ℂ {z | ∃ x ∈ U, ∃ y ∈ U, μ x y = z}\n\n/-- The five-dimensional witness target for Barei's Remark 3.5. -/\ndef wishpool_target_prop : Prop :=\n  ∃ μ : E →ₗ[ℂ] E →ₗ[ℂ] E, ∃ b : Module.Basis (Fin 5) ℂ E,\n    ∃ V : Submodule ℂ E,\n      Module.finrank ℂ E = 5 ∧\n      (∀ i j : Fin 5, i ≠ j → μ (b i) (b j) = 0) ∧\n      Module.finrank ℂ V = 3 ∧ Square μ V = V ∧\n      ∀ U : Submodule ℂ E,\n        U ≤ V → U ≠ ⊥ → Square μ U = U → U = V\n",
+    "state": "preparing",
+    "target_digest": "da1da2f788600d1ad7b606838852bfac770b798c470c63e361e8cb5ca63cf73f"
+  },
+  "target_id": "proposition"
+}
