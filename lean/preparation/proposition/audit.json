@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension five is a fixed witness permitted by the original finite-dimensional search.",
+      "clause": "ambient-and-bilinearity",
+      "conclusion": "The conjunct Module.finrank ℂ E = 5 expresses the ambient dimension explicitly.",
+      "definitions": "E is Fin 5 → ℂ and the curried linear map expresses separate complex linearity in each argument.",
+      "dependencies": "Mathlib provides complex numbers, coordinate spaces, linear maps, bases, submodules and finrank.",
+      "hypotheses": "Section 2 fixes an algebraically closed field. The complex field supplies such a field.",
+      "nonvacuity": "The standard coordinate space has five independent vectors and the upstream theorem supplies all three existential witnesses.",
+      "quantifiers": "The multiplication, actual basis and subspace are existential witnesses in the same ambient space.",
+      "scope_and_credit": "Barei posed the existence question in Remark 3.5. The particular five-dimensional realization is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices are allowed to have arbitrary squares, consistent with the original definition.",
+      "clause": "natural-basis",
+      "conclusion": "The condition makes the chosen multiplication an evolution algebra with the chosen natural basis.",
+      "definitions": "The paper defines a natural basis by vanishing products of every pair of distinct basis vectors.",
+      "dependencies": "The actual Mathlib basis and the complex bilinear map suffice to express all mixed products.",
+      "hypotheses": "Module.Basis (Fin 5) ℂ E supplies a linearly independent spanning family of five vectors.",
+      "nonvacuity": "The five-element index set has distinct pairs. The upstream theorem constructs the natural basis.",
+      "quantifiers": "Every ordered pair of distinct indices in the existentially chosen basis is universally quantified.",
+      "scope_and_credit": "This condition follows from the paper §1 and §2. The later proof supplies the concrete witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace has square zero by bilinearity. General subspaces may fail to be multiplication-closed.",
+      "clause": "square-definition",
+      "conclusion": "The result is the full linear span of all products of two vectors from the given subspace.",
+      "definitions": "Submodule.span of the set of pair products gives exactly the square defined in Barei §2.",
+      "dependencies": "Mathlib Submodule.span provides the linear closure of the explicit product set over ℂ.",
+      "hypotheses": "Both vectors lie in the same submodule and use the fixed multiplication of the ambient algebra.",
+      "nonvacuity": "Every submodule contains zero, so the generating set contains the product of zero with zero.",
+      "quantifiers": "The helper accepts any complex submodule and includes all ordered pairs of its vectors.",
+      "scope_and_credit": "This is the original definition in §2. The upstream Square helper has the identical body.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace satisfies this equality as well. The dimension condition forces V to be nonzero.",
+      "clause": "idempotence-definition",
+      "conclusion": "Square μ V = V instantiates the idempotence definition from the original paper §3.",
+      "definitions": "Equality of the whole square to the subspace requires both containment directions.",
+      "dependencies": "The Square helper and equality of complex submodules express the definition directly.",
+      "hypotheses": "The square uses the same multiplication and full complex span from the preceding definition.",
+      "nonvacuity": "The upstream theorem proves the equality for a three-dimensional subspace, so the witness is nonzero.",
+      "quantifiers": "Idempotence applies to each subspace. V must satisfy it and the universal minimality premise also uses it for U.",
+      "scope_and_credit": "Barei defines idempotence in §3. Trureturing proves this condition for the explicit witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions zero, one and two are excluded for this witness. The original existence search permits larger witnesses.",
+      "clause": "dimension-and-idempotence",
+      "conclusion": "The witness is idempotent and has dimension three, strictly exceeding the original threshold of two.",
+      "definitions": "Module.finrank ℂ V denotes its finite vector-space dimension and Square denotes the full product span.",
+      "dependencies": "Mathlib finrank and the Square helper express the required finite dimension and idempotence.",
+      "hypotheses": "V is a subspace of the five-dimensional complex ambient space with the already chosen natural basis.",
+      "nonvacuity": "Dimension three ensures V is nonzero, and its square equality makes the minimality premise applicable to V itself.",
+      "quantifiers": "Both dimension and square equality constrain the same existential complex submodule V.",
+      "scope_and_credit": "The precise positive witness is the later solution to the existence question posed in Remark 3.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace is excluded and V is included. All nonzero proper subspaces fall under the universal quantifier.",
+      "clause": "minimality",
+      "conclusion": "U = V excludes every nonzero proper idempotent subspace of V, matching Remark 3.5.",
+      "definitions": "Bottom denotes the zero subspace and idempotence means equality with the specified square.",
+      "dependencies": "Mathlib submodule inclusion, bottom, equality and the same Square definition encode minimality.",
+      "hypotheses": "U must be contained in V, nonzero and idempotent under the same product. These are exactly the implication premises.",
+      "nonvacuity": "The existential V has dimension three and is idempotent, so it satisfies all three premises of the implication.",
+      "quantifiers": "Every complex submodule U of E is universally quantified, with inclusion selecting all subspaces of V.",
+      "scope_and_credit": "The minimality property comes from Barei Remark 3.5. The pinned result quantifies over precisely the same complex subspaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Associative or unital special cases are allowed if they meet all remaining witness conditions.",
+      "clause": "algebra-structure",
+      "conclusion": "The algebra structure of the chosen multiplication lies within the class used by Barei in §1 and §2.",
+      "definitions": "The source permits nonassociative algebras, which are represented directly by a bilinear product on a vector space.",
+      "dependencies": "Mathlib linear-map types require the ambient vector-space structure and express bilinearity.",
+      "hypotheses": "The Lean type imposes separate linearity and the mixed-products condition imposes the evolution-algebra structure.",
+      "nonvacuity": "The pinned theorem constructs the necessary multiplication on the five-dimensional vector space.",
+      "quantifiers": "The product is existentially chosen among all complex bilinear maps on E, subject to the natural-basis condition.",
+      "scope_and_credit": "The algebra convention is attributable to the original paper and applies to the later explicit witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "275a5f5cb9655b3491cc93ef877fc89ddfeb02aece70fd64a6361f589e68cac0",
+  "repository": "lean4human/L4H-20261210-192557-B2A2-BareiRemark35MinimalIdempotentSubspace",
+  "reviewer_operation": "site-review-jiEDo8oqgJdSvrR91A7ccsrvatCNq88Q92I2uor6ryw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewer compared the complete Remark 3.5 search, the natural-basis definition in §1, the algebraically closed field and subspace square in §2, and the definition of idempotence in §3 with the frozen README and Lean. The explicit complex five-dimensional algebra with a three-dimensional idempotent subspace supplies an affirmative witness to the original existence question. All defining conditions and universal minimality are present. The original question is credited to Barei and the later positive theorem is separately credited to Trureturing.",
+  "source_digest": "dc5ed96a8f03c196fb6a3beb3bbbfc8a83566c8856abfd3bdbe729394f77722b",
+  "target_id": "proposition"
+}
